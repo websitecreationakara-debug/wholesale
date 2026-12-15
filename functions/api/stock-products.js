@@ -1,0 +1,42 @@
+// Cloudflare Pages Function: GET /api/stock-products
+//
+// Proxies NOVA-POS and adds the bearer secret on the server, so the secret
+// never reaches the browser. Set these in Cloudflare (Pages > Settings >
+// Variables and Secrets, or `wrangler pages secret put STOCK_SYNC_SECRET`):
+//   STOCK_API_URL      e.g. https://nova-pos.websitecreation-akara.workers.dev
+//   STOCK_SYNC_SECRET  (secret) same value as in NOVA-POS
+//   STOCK_SITE         optional, limit to one business
+//
+// Only `site` can be chosen, and only from this list. `include=costs`
+// (staff-only purchasing data) is never forwarded.
+
+export async function onRequestGet({ env }) {
+  if (!env.STOCK_API_URL || !env.STOCK_SYNC_SECRET) {
+    return Response.json({ error: 'Server is not configured' }, { status: 500 })
+  }
+
+  const url = new URL('/api/stock-products', env.STOCK_API_URL)
+  if (env.STOCK_SITE) url.searchParams.set('site', env.STOCK_SITE)
+
+  let upstream
+  try {
+    upstream = await fetch(url, {
+      headers: { Authorization: `Bearer ${env.STOCK_SYNC_SECRET}`, Accept: 'application/json' },
+    })
+  } catch {
+    return Response.json({ error: 'Could not reach the stock service' }, { status: 502 })
+  }
+
+  if (!upstream.ok) {
+    // Don't leak upstream details (e.g. a 401 about the secret) to visitors.
+    return Response.json({ error: 'Stock service error' }, { status: 502 })
+  }
+
+  return new Response(upstream.body, {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'public, max-age=60',
+    },
+  })
+}
