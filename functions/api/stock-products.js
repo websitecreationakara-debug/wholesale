@@ -23,11 +23,20 @@ export async function onRequestGet({ env }) {
     upstream = await fetch(url, {
       headers: { Authorization: `Bearer ${env.STOCK_SYNC_SECRET}`, Accept: 'application/json' },
     })
-  } catch {
+  } catch (err) {
+    console.error('stock-products: fetch failed', String(err))
     return Response.json({ error: 'Could not reach the stock service' }, { status: 502 })
   }
 
   if (!upstream.ok) {
+    // Visible only in Cloudflare logs (Observability / wrangler tail), never in the response.
+    // Secret length helps spot a mis-pasted secret without printing it.
+    console.error(
+      'stock-products: upstream',
+      upstream.status,
+      (await upstream.text().catch(() => '')).slice(0, 300),
+      `url=${url.origin}${url.pathname}${url.search} secretLen=${env.STOCK_SYNC_SECRET.length}`,
+    )
     // Don't leak upstream details (e.g. a 401 about the secret) to visitors.
     return Response.json({ error: 'Stock service error' }, { status: 502 })
   }
