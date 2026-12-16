@@ -83,9 +83,7 @@ export default function App() {
     <ContactProvider>
       <header className="site-header">
         <a className="brand" href="#/">
-          <span className="brand__mark" aria-hidden="true">
-            W
-          </span>
+          <img className="brand__mark" src="/logo.png" alt="" width="40" height="40" />
           {SHOP.name}
         </a>
         <ContactButton slug={contactSlug} product={contactProduct} className="btn btn--dark btn--sm" />

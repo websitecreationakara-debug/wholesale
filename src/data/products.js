@@ -37,7 +37,7 @@ export const CURRENCY = '$'
 
 // Text shown on the website. Edit freely.
 export const SHOP = {
-  name: 'Wholesale',
+  name: 'Bosba',
   eyebrow: 'Wholesale · Cambodia',
   headline: 'Premium Japanese foods, drinks & sake',
   subline:
