@@ -15,6 +15,9 @@
   // Non-secret config. STOCK_SYNC_SECRET is a secret: add it in the dashboard
   // (Settings > Variables and Secrets, type Secret) or `npx wrangler secret put STOCK_SYNC_SECRET`.
   // Optional: add "STOCK_SITE": "<site>" here to limit the site to one business.
+  // Direct Worker-to-Worker call to NOVA-POS (a plain fetch to another workers.dev
+  // Worker on the same account fails with error 1042).
+  "services": [{ "binding": "NOVA_POS", "service": "nova-pos" }],
   "vars": {
     "STOCK_API_URL": "https://nova-pos.websitecreation-akara.workers.dev"
   }

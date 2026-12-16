@@ -20,9 +20,13 @@ export async function onRequestGet({ env }) {
 
   let upstream
   try {
-    upstream = await fetch(url, {
+    const init = {
       headers: { Authorization: `Bearer ${env.STOCK_SYNC_SECRET}`, Accept: 'application/json' },
-    })
+    }
+    // A plain fetch() to another *.workers.dev Worker on the same account is blocked
+    // (error 1042). In production the NOVA_POS service binding (see wrangler.jsonc)
+    // calls it directly; locally / on Pages there is no binding, so use fetch().
+    upstream = env.NOVA_POS ? await env.NOVA_POS.fetch(url, init) : await fetch(url, init)
   } catch (err) {
     console.error('stock-products: fetch failed', String(err))
     return Response.json({ error: 'Could not reach the stock service' }, { status: 502 })
