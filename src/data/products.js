@@ -38,7 +38,7 @@ export const CURRENCY = '$'
 // Text shown on the website. Edit freely.
 export const SHOP = {
   name: 'Bosba',
-  eyebrow: 'Wholesale · Cambodia',
+  eyebrow: 'Wholesale',
   headline: 'Premium Japanese foods, drinks & sake',
   subline:
     'Order in bulk at wholesale prices. Browse the full range, check stock and minimum orders, then get in touch to place your order.',
