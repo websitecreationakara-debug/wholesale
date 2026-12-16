@@ -1,6 +1,8 @@
 /* ---------- Layout ---------- */
 :root {
-  --gutter: clamp(16px, 3vw, 48px);
+  /* Side padding: 16-48px on normal screens; on very wide screens it grows so the
+     content stays at most 1400px wide and centred (header, toolbar, page, footer). */
+  --gutter: max(clamp(16px, 3vw, 48px), calc((100vw - 1400px) / 2));
   --header-h: 68px;
 }
 
@@ -36,14 +38,10 @@
   text-decoration: none;
 }
 .brand__mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--primary);
-  color: #fff;
-  font-size: 17px;
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
 }
 
 /* ---------- Buttons ---------- */
@@ -1086,6 +1084,9 @@ td {
   }
   .hero__art {
     min-height: 240px;
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto; /* centred under the text instead of hugging the left */
   }
   .about {
     grid-template-columns: 1fr;
@@ -1126,6 +1127,39 @@ td {
   }
   .detail__cta .btn {
     flex: 1;
+  }
+  .perpage {
+    white-space: nowrap;
+  }
+}
+/* Small phones (320-400px): keep card prices on one line */
+@media (max-width: 400px) {
+  .card__top {
+    gap: 12px;
+  }
+  .card__media {
+    width: 88px;
+  }
+  .card__name {
+    font-size: 16px;
+  }
+  .card__priceRow {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  .card__price {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+  .card__qty {
+    white-space: nowrap;
+  }
+  .site-header {
+    gap: 8px;
+  }
+  .brand {
+    font-size: 18px;
+    min-width: 0;
   }
 }
 
