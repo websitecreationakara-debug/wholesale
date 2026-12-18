@@ -1167,7 +1167,8 @@ td {
     gap: 8px;
   }
   .brand {
-    font-size: 18px;
+    font-size: 16px;
+    line-height: 1.15;
     min-width: 0;
   }
 }
