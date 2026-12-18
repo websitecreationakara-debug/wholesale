@@ -1,22 +1,23 @@
 :root {
-  /* Colors – fresh green, soft green-tinted whites, warm gold for small highlights */
+  /* Colors – brand colors follow the logo (black, gold ring, white); page background stays soft green-tinted white */
   --bg: #f4f8f3;
   --surface: #ffffff;
-  --ink: #123524; /* headings / prices: very dark green instead of black */
-  --text: #44564b;
-  --text-h: #123524;
-  --muted: #78897f;
+  --ink: #0b0b0b; /* headings / prices: logo black */
+  --text: #3e3e39;
+  --text-h: #0b0b0b;
+  --muted: #6f6f66;
   --border: #dfe8e0;
 
-  --primary: #1f7a4d; /* buttons, active chips, icons */
-  --primary-dark: #17603c; /* hover */
-  --primary-soft: #e4f3ea; /* soft green fills */
-  --accent: #1f7a4d;
-  --accent-soft: #e4f3ea;
-  --accent-bg: rgba(31, 122, 77, 0.1);
+  --primary: #0b0b0b; /* buttons, active chips, icons: logo black */
+  --primary-dark: #26261f; /* hover */
+  --primary-soft: #fdf6c9; /* soft gold fills */
+  --accent: #8f7700; /* dark gold: readable on soft gold */
+  --brand-gold: #f2d21b; /* the logo's gold ring */
+  --accent-soft: #fdf6c9;
+  --accent-bg: rgba(242, 210, 27, 0.18);
   --accent-contrast: #ffffff;
-  --gold: #a9741a;
-  --gold-soft: #fbf0d4;
+  --gold: #6b5800;
+  --gold-soft: #fdf6c9;
 
   --good: #1f9d63;
   --good-soft: #e3f5ec;
@@ -25,8 +26,8 @@
 
   /* Shape */
   --radius: 22px;
-  --shadow-sm: 0 1px 2px rgba(18, 53, 36, 0.05), 0 1px 3px rgba(18, 53, 36, 0.05);
-  --shadow: 0 14px 32px -12px rgba(18, 53, 36, 0.25);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.25);
 
   font: 16px/1.55 'Inter', system-ui, 'Segoe UI', 'Noto Sans Khmer', Roboto, sans-serif;
   color-scheme: light;

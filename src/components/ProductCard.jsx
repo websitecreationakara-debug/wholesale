@@ -3,6 +3,7 @@ import ProductImage from './ProductImage'
 
 export default function ProductCard({ p }) {
   const out = p.stock === 0
+  const showsMoqBelow = !(p.minOrder > 0 && p.price > 0) && !!p.moqLabel // the bottom line shows the MOQ text
 
   return (
     <a className={`card${out ? ' card--out' : ''}`} href={`#/product/${encodeURIComponent(p.id)}`}>
@@ -25,7 +26,10 @@ export default function ProductCard({ p }) {
             ) : (
               <span className="card__price card__price--ask">Ask for price</span>
             )}
-            {p.moqShort && <span className="card__qty">{p.moqShort}</span>}
+            {p.moqShort && (
+              // On phones the qty is hidden when the "Minimum order" line below says the same thing.
+              <span className={`card__qty${showsMoqBelow ? ' card__qty--dup' : ''}`}>{p.moqShort}</span>
+            )}
           </div>
         </div>
       </div>
