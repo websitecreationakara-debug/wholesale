@@ -88,6 +88,7 @@ function fromRow(row, site, catById) {
 export async function fetchStockProducts(signal) {
   const res = await fetch('/api/stock-products', {
     headers: { Accept: 'application/json' },
+    cache: 'no-store', // never reuse a stale copy from the browser cache
     signal,
   })
   if (res.status === 401) throw new Error('Not authorised – check STOCK_SYNC_SECRET in .env')

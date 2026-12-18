@@ -49,7 +49,8 @@ export async function onRequestGet({ env }) {
     status: 200,
     headers: {
       'Content-Type': 'application/json',
-      'Cache-Control': 'public, max-age=60',
+      // Always fresh: a product changed in NOVA-POS must show up on the next load.
+      'Cache-Control': 'no-store',
     },
   })
 }
