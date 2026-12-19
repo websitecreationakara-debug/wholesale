@@ -5,6 +5,8 @@ import { ContactButton, ContactProvider } from './components/Contact'
 import Hero from './components/Hero'
 import ProductList from './pages/ProductList'
 import ProductDetail from './pages/ProductDetail'
+import ThemeToggle from './components/ThemeToggle'
+import { useTheme } from './useTheme'
 import './App.css'
 
 function Skeletons() {
@@ -32,6 +34,7 @@ function Skeletons() {
 }
 
 export default function App() {
+  const [theme, toggleTheme] = useTheme()
   const route = useHashRoute()
   const { products, categories, loading, error, retry } = useProducts()
   const onDetail = route.page === 'detail'
@@ -86,7 +89,10 @@ export default function App() {
           <img className="brand__mark" src="/logo.png" alt="" width="40" height="40" />
           {SHOP.name}
         </a>
-        <ContactButton slug={contactSlug} product={contactProduct} className="btn btn--dark btn--sm" />
+        <div className="site-header__actions">
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+          <ContactButton slug={contactSlug} product={contactProduct} className="btn btn--dark btn--sm" />
+        </div>
       </header>
 
       <main className="container">{content}</main>
