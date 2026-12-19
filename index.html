@@ -5,6 +5,14 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b0b0b" />
+    <script>
+      // Apply the saved (or OS) theme before first paint so there is no light flash.
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <title>BOSBA Premium Foods – Wholesale Japanese foods, drinks&amp;sake</title>
     <meta name="description" content="Wholesale prices on premium Japanese foods, drinks and sake. Browse products, check stock and minimum orders." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

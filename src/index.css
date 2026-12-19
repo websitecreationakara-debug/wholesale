@@ -24,6 +24,26 @@
   --bad: #c2362b;
   --bad-soft: #fbe8e6;
 
+  /* Derived surfaces (all overridden for dark mode below) */
+  --on-primary: #ffffff; /* text on --primary */
+  --on-primary-soft: rgba(255, 255, 255, 0.18);
+  --btn-hover-bg: var(--brand-gold);
+  --btn-hover-ink: #0b0b0b;
+  --btn-light-bg: #ffffff;
+  --btn-light-ink: #0b0b0b;
+  --glass: rgba(244, 248, 243, 0.88); /* sticky header / toolbar */
+  --fill: #edf3ee; /* image placeholders, count pills */
+  --border-strong: #c3d1c6;
+  --track: #cbd8ce;
+  --knob: #ffffff;
+  --hero-a: #d9efe1;
+  --hero-b: #f5efd6;
+  --hero-base: #fbfef9;
+  --skel-a: #e7efe8;
+  --skel-b: #f4f9f5;
+  --quote-bg: #eef7f1;
+  --thead-bg: #f3f8f4;
+
   /* Shape */
   --radius: 22px;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -35,6 +55,55 @@
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Dark mode: set by the inline script in index.html (saved choice, else the OS setting). */
+:root[data-theme='dark'] {
+  --bg: #0d0f0c;
+  --surface: #161914;
+  --ink: #f5f4ec;
+  --text: #c6c8bd;
+  --text-h: #f5f4ec;
+  --muted: #8b9084;
+  --border: #272c25;
+
+  --primary: #f2d21b; /* logo gold becomes the action colour */
+  --primary-dark: #ffe45c;
+  --primary-soft: rgba(242, 210, 27, 0.12);
+  --accent: #f2d21b;
+  --accent-soft: rgba(242, 210, 27, 0.14);
+  --accent-bg: rgba(242, 210, 27, 0.2);
+  --gold: #f5dc55;
+  --gold-soft: rgba(242, 210, 27, 0.14);
+
+  --good: #3ecf8e;
+  --good-soft: rgba(62, 207, 142, 0.14);
+  --bad: #ff7b70;
+  --bad-soft: rgba(255, 123, 112, 0.14);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.7);
+
+  --on-primary: #0b0b0b;
+  --on-primary-soft: rgba(0, 0, 0, 0.16);
+  --btn-hover-bg: #ffe45c;
+  --btn-hover-ink: #0b0b0b;
+  --btn-light-bg: #f2d21b;
+  --btn-light-ink: #0b0b0b;
+  --glass: rgba(13, 15, 12, 0.85);
+  --fill: #20241d;
+  --border-strong: #3a4137;
+  --track: #3a4137;
+  --knob: #f5f4ec;
+  --hero-a: rgba(242, 210, 27, 0.09);
+  --hero-b: rgba(62, 207, 142, 0.07);
+  --hero-base: #131611;
+  --skel-a: #1c201a;
+  --skel-b: #262b23;
+  --quote-bg: #1a1e17;
+  --thead-bg: #1a1e17;
+
+  color-scheme: dark;
 }
 
 * {
