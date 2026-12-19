@@ -6,7 +6,7 @@
 const SITE_LABELS = {
   'bosba-premium-foods': 'BOSBA Premium Foods',
   'bosba-drink-snack': 'BOSBA Drink&Snack',
-  'sora-sake': 'Sora Sake',
+  'sora-sake': 'SORA SAKE',
 }
 
 // Descriptions are plain text here; drop any HTML tags the storefront may have saved.

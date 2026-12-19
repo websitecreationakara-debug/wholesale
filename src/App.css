@@ -93,7 +93,7 @@
   padding: 15px 28px;
   font-size: 16px;
 }
-:is(.btn, .chip, .card, .select, .brand, .switch input, .searchbox input):focus-visible {
+:is(.btn, .chip, .card, .brand, .switch input, .searchbox input):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -287,16 +287,105 @@
   color: var(--ink);
   width: 190px;
 }
-.select {
+/* ---------- Themed dropdown ---------- */
+.dd {
+  position: relative;
+  flex: none;
+}
+.dd__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 176px;
   height: 40px;
-  padding: 0 14px;
+  padding: 0 14px 0 16px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   font: inherit;
   font-size: 14px;
+  font-weight: 500;
   color: var(--ink);
   cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.dd__btn:hover {
+  border-color: #c3d1c6;
+}
+.dd--open .dd__btn,
+.dd__btn:focus-visible {
+  border-color: var(--brand-gold);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+  outline: none;
+}
+.dd__value {
+  white-space: nowrap;
+}
+.dd__chev {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+.dd--open .dd__chev {
+  transform: rotate(180deg);
+  color: var(--ink);
+}
+.dd__list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+  min-width: 100%;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  transform-origin: top;
+  animation: dd-pop 0.14s ease-out both;
+}
+.dd__opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dd__opt--active {
+  background: var(--bg);
+  color: var(--ink);
+}
+.dd__opt--selected {
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+.dd__opt--selected svg {
+  color: var(--accent);
+}
+.dd--sm .dd__btn {
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px 0 14px;
+}
+.dd--sm .dd__list {
+  left: auto;
+  right: 0;
+  min-width: 80px;
+}
+@keyframes dd-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
 }
 .switch {
   display: inline-flex;
@@ -395,10 +484,6 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-}
-.select--sm {
-  height: 34px;
-  padding: 0 10px;
 }
 
 /* ---------- Product grid + cards ---------- */
@@ -1128,8 +1213,11 @@ td {
   .searchbox input {
     width: 100%;
   }
-  .select {
+  .dd:not(.dd--sm) {
     flex: 1;
+  }
+  .dd:not(.dd--sm) .dd__btn {
+    width: 100%;
   }
   .hero__art {
     display: none;
