@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react'
 import Hero from '../components/Hero'
 import ProductCard from '../components/ProductCard'
 import Pagination from '../components/Pagination'
+import Select from '../components/Select'
 import { DEFAULT_LIMIT, LIMITS, setListParams } from '../useHashRoute'
 
 const SORTS = {
@@ -10,6 +11,9 @@ const SORTS = {
   'price-desc': 'Price: high to low',
   name: 'Name: A to Z',
 }
+
+const SORT_OPTIONS = Object.entries(SORTS).map(([value, label]) => ({ value, label }))
+const LIMIT_OPTIONS = LIMITS.map((n) => ({ value: n, label: String(n) }))
 
 const outOfStock = (p) => (p.stock === 0 ? 1 : 0)
 
@@ -147,18 +151,12 @@ export default function ProductList({ products, categories, params }) {
                 onChange={(e) => update({ q: e.target.value }, { replace: true })}
               />
             </div>
-            <select
-              className="select"
-              aria-label="Sort products"
+            <Select
+              label="Sort products"
               value={sort}
-              onChange={(e) => update({ sort: e.target.value })}
-            >
-              {Object.entries(SORTS).map(([k, label]) => (
-                <option key={k} value={k}>
-                  {label}
-                </option>
-              ))}
-            </select>
+              options={SORT_OPTIONS}
+              onChange={(v) => update({ sort: v })}
+            />
             <label className="switch">
               <input
                 type="checkbox"
@@ -223,17 +221,13 @@ export default function ProductList({ products, categories, params }) {
         </p>
         <label className="perpage">
           Per page
-          <select
-            className="select select--sm"
+          <Select
+            size="sm"
+            label="Products per page"
             value={limit}
-            onChange={(e) => update({ limit: Number(e.target.value) })}
-          >
-            {LIMITS.map((n) => (
-              <option key={n} value={n}>
-                {n}
-              </option>
-            ))}
-          </select>
+            options={LIMIT_OPTIONS}
+            onChange={(v) => update({ limit: v })}
+          />
         </label>
       </div>
 

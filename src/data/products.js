@@ -7,8 +7,8 @@ export const CONTACT = { label: 'Contact to order' }
 // Key = the business id used by the stock API.
 export const BOTS = {
   'bosba-premium-foods': { name: 'BOSBA Premium Foods', handle: 'bosbapremiumfoods_bot' },
-  'bosba-drink-snack': { name: 'BOSBA Drink & Snack', handle: 'bosbadrinksnack_bot' },
-  'sora-sake': { name: 'Sora Sake', handle: 'sorasake_bot' },
+  'bosba-drink-snack': { name: 'BOSBA Drink&Snack', handle: 'bosbadrinksnack_bot' },
+  'sora-sake': { name: 'SORA SAKE', handle: 'sorasake_bot' },
 }
 
 // Link to a business's bot. With `text`, Telegram opens the chat with that message
@@ -39,7 +39,7 @@ export const CURRENCY = '$'
 export const SHOP = {
   name: 'BOSBA Premium Foods',
   eyebrow: 'Wholesale',
-  headline: 'Premium Japanese foods, drinks & sake',
+  headline: 'Premium Japanese foods, drinks&sake',
   subline:
     'Order in bulk at wholesale prices. Browse the full range, check stock and minimum orders, then get in touch to place your order.',
   footerNote: 'Prices are wholesale prices per unit. Contact us for bulk orders, delivery and custom quotes.',
