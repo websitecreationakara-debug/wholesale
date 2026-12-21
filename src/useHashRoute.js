@@ -1,19 +1,30 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 
 // Minimal hash router.
-//   #/?page=2&limit=24&brand=Sora+Sake&q=whisky&sort=price-asc&stock=1   -> product list
+//   #/?page=2&limit=50&brand=Sora+Sake&q=whisky&sort=price-asc&stock=1   -> product list
 //   #/product/<id>                                                       -> product detail
 // The list's page, limit and filters live in the URL, so a refresh or a shared
 // link shows exactly the same results.
 
-export const LIMITS = [12, 24, 48, 96]
-export const DEFAULT_LIMIT = 24
+export const LIMITS = [12, 24, 50, 100]
+export const DEFAULT_LIMIT = 50
 
 function parse(hash) {
   const detail = hash.match(/^#\/product\/([^/?#]+)/)
   if (detail) return { page: 'detail', id: decodeURIComponent(detail[1]) }
   const q = hash.indexOf('?')
   return { page: 'list', params: new URLSearchParams(q >= 0 ? hash.slice(q + 1) : '') }
+}
+
+// Runs once per page load / refresh: the page size always starts at the default,
+// even if the URL still says limit=24. Other filters and the page number are kept.
+{
+  const hash = window.location.hash
+  if (parse(hash).page === 'list' && hash.includes('limit=')) {
+    const p = new URLSearchParams(hash.slice(hash.indexOf('?') + 1))
+    p.set('limit', String(DEFAULT_LIMIT))
+    window.history.replaceState(null, '', `#/?${p}`)
+  }
 }
 
 let lastListHash = '#/' // so "back to products" returns to the same page + filters
