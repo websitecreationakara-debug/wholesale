@@ -56,6 +56,12 @@ function current() {
 
 export const listHref = () => lastListHash
 
+// Open the list from its top (used by the menu), not at the remembered spot.
+export function scrollListToTop() {
+  listScroll = 0
+  window.scrollTo(0, 0)
+}
+
 // Back button: if the product was opened from the list, behave exactly like the
 // browser's Back (same page, filters and scroll). Otherwise (a shared link, or a
 // related product) it is just a normal link to the list, so it can never leave the site.

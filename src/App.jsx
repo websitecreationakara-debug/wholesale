@@ -6,6 +6,8 @@ import Hero from './components/Hero'
 import ProductList from './pages/ProductList'
 import ProductDetail from './pages/ProductDetail'
 import ThemeToggle from './components/ThemeToggle'
+import MobileMenu from './components/MobileMenu'
+import BackToTop from './components/BackToTop'
 import { useTheme } from './useTheme'
 import './App.css'
 
@@ -85,6 +87,14 @@ export default function App() {
   return (
     <ContactProvider>
       <header className="site-header">
+        <MobileMenu
+          products={products}
+          categories={categories}
+          brand={onDetail ? null : (route.listParams.get('brand') ?? '')}
+          cat={route.listParams.get('cat')}
+          contactSlug={contactSlug}
+          contactProduct={contactProduct}
+        />
         <a className="brand" href="#/">
           <img className="brand__mark" src="/logo.png" alt="" width="40" height="40" />
           {SHOP.name}
@@ -109,6 +119,8 @@ export default function App() {
           © {new Date().getFullYear()} {SHOP.name}. All rights reserved.
         </p>
       </footer>
+
+      <BackToTop />
     </ContactProvider>
   )
 }
