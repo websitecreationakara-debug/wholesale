@@ -107,7 +107,11 @@ export default function ProductList({ products, categories, params }) {
     setListParams({ ...state, page: n })
     resultsTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
-  const browse = () => gridTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  // The filter bar is hidden on phones and tablets, so scroll to the results there.
+  const browse = () => {
+    const target = gridTop.current?.offsetHeight ? gridTop : resultsTop
+    target.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   return (
     <>

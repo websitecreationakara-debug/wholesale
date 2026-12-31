@@ -1237,30 +1237,6 @@ td {
   .btn--sm {
     padding: 8px 14px;
   }
-  /* The filter bar stays stuck under the header; kept tight to leave room for products */
-  .toolbar {
-    margin-top: 20px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-  }
-  .toolbar__row,
-  .controls {
-    gap: 8px;
-  }
-  .results {
-    scroll-margin-top: calc(var(--header-h) + 160px);
-  }
-  .controls,
-  .searchbox,
-  .searchbox input {
-    width: 100%;
-  }
-  .dd:not(.dd--sm) {
-    flex: 1;
-  }
-  .dd:not(.dd--sm) .dd__btn {
-    width: 100%;
-  }
   .hero__art {
     display: none;
   }
@@ -1311,6 +1287,14 @@ td {
   }
   .site-header__actions {
     margin-left: auto;
+  }
+  /* No filter bar or category chips on phones and tablets; brands and categories are in the side menu */
+  .toolbar,
+  .catbar {
+    display: none;
+  }
+  .results {
+    scroll-margin-top: calc(var(--header-h) + 16px);
   }
 }
 @media (min-width: 600px) {
