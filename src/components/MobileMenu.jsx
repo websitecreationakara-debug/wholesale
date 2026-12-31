@@ -32,8 +32,9 @@ export default function MobileMenu({ products, categories, brand, cat, contactSl
   )
 
   // A fold-out row. `current` marks it when the page being viewed is inside it.
-  const group = (key, label, current, children) => (
-    <details key={key} className="drawer__group">
+  // Rows with the same `name` fold each other: opening one closes the rest.
+  const group = (key, name, label, current, children) => (
+    <details key={key} name={name} className="drawer__group">
       <summary className="drawer__item" data-current={current || undefined}>
         {label}
         <Icon d={CHEVRON} />
@@ -56,14 +57,14 @@ export default function MobileMenu({ products, categories, brand, cat, contactSl
     const item = (c, depth) => {
       const kids = depth < 10 ? cats.filter((k) => k.parentId === c.id) : []
       if (kids.length === 0) return link(c.name, name, c.id)
-      return group(c.id, c.name, active.has(c.id), [
+      return group(c.id, `menu-${slug}-${depth}`, c.name, active.has(c.id), [
         link(`All ${c.name}`, name, c.id),
         ...kids.map((k) => item(k, depth + 1)),
       ])
     }
 
     const top = cats.filter((c) => !used.has(c.parentId))
-    return group(name, name, brand === name, [link('All categories', name), ...top.map((c) => item(c, 1))])
+    return group(name, 'menu-brand', name, brand === name, [link('All categories', name), ...top.map((c) => item(c, 1))])
   }
 
   // A tap on the dimmed page, a link or the order button closes the menu.
